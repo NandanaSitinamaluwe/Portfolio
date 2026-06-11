@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nandana Sitinamaluwe — Filmmaker & Producer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A84C;
+            --gold-light: #E8C97A;
+            --dark: #0A0A0F;
+            --dark-2: #111118;
+            --dark-3: #1A1A24;
+            --dark-4: #22222F;
+            --text: #E8E8F0;
+            --text-muted: #8888A0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        /* ─── NAV ─── */
+        .nav-link {
+            position: relative;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-link:hover { color: var(--gold); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        /* YouTube iframe covers full hero */
+        .hero-bg iframe {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 56.25vw;   /* 16:9 */
+            min-height: 100vh;
+            min-width: 177.78vh;
+            pointer-events: none;
+            border: 0;
+        }
+        /* Layered gradient overlay — cinema look */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top,   rgba(10,10,15,1) 0%,  rgba(10,10,15,0.3) 40%, transparent 70%),
+                linear-gradient(to right, rgba(10,10,15,0.6) 0%, transparent 60%),
+                rgba(10,10,15,0.35);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        .hero-eyebrow::before,
+        .hero-eyebrow::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: #fff;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+        .hero-sub {
+            font-size: 1.05rem;
+            color: rgba(232,232,240,0.75);
+            line-height: 1.7;
+            max-width: 520px;
+            margin-bottom: 2.5rem;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold);
+            color: #0A0A0F;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.9rem 2rem;
+            border-radius: 2px;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(201,168,76,0.4);
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.9rem 2rem;
+            border-radius: 2px;
+            text-decoration: none;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            background: rgba(201,168,76,0.08);
+        }
+
+        /* Scroll hint */
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50%       { transform: translateX(-50%) translateY(6px); }
+        }
+
+        /* ─── SECTION HEADERS ─── */
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .section-divider {
+            width: 48px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1.5rem 0 3rem;
+        }
+
+        /* ─── CATEGORY LABEL ─── */
+        .cat-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        .cat-label::after {
+            content: '';
+            display: block;
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+            width: 200px;
+        }
+
+        /* ─── VIDEO CARD ─── */
+        .video-card {
+            background: var(--dark-3);
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(201,168,76,0.25);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+        }
+        .video-ratio {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-ratio iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ─── EXTERNAL CARD ─── */
+        .ext-card {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 1.5rem;
+            text-align: center;
+            transition: background 0.3s;
+        }
+        .ext-card.fb  { background: linear-gradient(135deg, #0f1623 0%, #162038 100%); }
+        .ext-card.gd  { background: linear-gradient(135deg, #0f1a14 0%, #132618 100%); }
+        .ext-card.fb:hover { background: linear-gradient(135deg, #162038 0%, #1e3055 100%); }
+        .ext-card.gd:hover { background: linear-gradient(135deg, #132618 0%, #1a3520 100%); }
+
+        .ext-icon-ring {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid;
+            transition: transform 0.3s;
+        }
+        .ext-card:hover .ext-icon-ring { transform: scale(1.08); }
+        .fb .ext-icon-ring { border-color: rgba(66,103,178,0.4); background: rgba(66,103,178,0.12); }
+        .gd .ext-icon-ring { border-color: rgba(52,168,83,0.4);  background: rgba(52,168,83,0.10); }
+
+        .ext-platform {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+        .fb .ext-platform { color: #6b8fd4; }
+        .gd .ext-platform { color: #5aad72; }
+
+        .ext-cta {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgba(232,232,240,0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: color 0.3s;
+        }
+        .ext-card:hover .ext-cta { color: rgba(232,232,240,0.85); }
+
+        /* ─── FEATURED CARD (larger, with title) ─── */
+        .featured-card .card-body {
+            padding: 1.25rem 1.5rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .featured-card .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            line-height: 1.3;
+        }
+        .featured-card .card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ─── STATS BAR ─── */
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 0.35rem;
+        }
+
+        /* ─── ABOUT ─── */
+        .skill-tag {
+            display: inline-block;
+            border: 1px solid rgba(201,168,76,0.3);
+            color: var(--gold);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(201,168,76,0.06);
+        }
+
+        /* ─── CLIENT LOGOS ─── */
+        .client-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: var(--dark-3);
+            border-radius: 4px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: border-color 0.3s, color 0.3s;
+        }
+        .client-pill:hover {
+            border-color: rgba(201,168,76,0.3);
+            color: var(--text);
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        .contact-link:hover { color: var(--gold); }
+        .contact-icon {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(201,168,76,0.25);
+            background: rgba(201,168,76,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: border-color 0.3s, background 0.3s;
+        }
+        .contact-link:hover .contact-icon {
+            border-color: var(--gold);
+            background: rgba(201,168,76,0.12);
+        }
+
+        /* ─── SOCIAL ─── */
+        .social-btn {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: border-color 0.3s, color 0.3s, background 0.3s;
+        }
+        .social-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(201,168,76,0.08);
+        }
+
+        /* ─── MOBILE MENU ─── */
+        #mobile-menu {
+            display: none;
+            background: rgba(10,10,15,0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        #mobile-menu.open { display: block; }
+
+        /* ─── FADE IN ANIMATION ─── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HEADER
+════════════════════════════════════════ -->
+<header id="header" style="position:fixed;top:0;left:0;right:0;z-index:50;transition:background 0.4s,box-shadow 0.4s;">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:72px;">
+        <!-- Logo -->
+        <a href="#" style="text-decoration:none;display:flex;flex-direction:column;line-height:1;">
+            <span style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:#fff;letter-spacing:0.02em;">Nandana Sitinamaluwe</span>
+            <span style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-top:2px;">Filmmaker & Producer</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav style="display:flex;align-items:center;gap:2.5rem;" class="desktop-nav">
+            <a href="#work"    class="nav-link">Work</a>
+            <a href="#about"   class="nav-link">About</a>
+            <a href="#clients" class="nav-link">Clients</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="mailto:nandoskum@gmail.com" class="btn-primary" style="padding:0.6rem 1.4rem;font-size:0.72rem;">Hire Me</a>
+        </nav>
+
+        <!-- Mobile hamburger -->
+        <button id="hamburger" style="display:none;background:none;border:none;cursor:pointer;padding:0.5rem;color:#fff;" aria-label="Menu">
+            <svg id="ham-icon"   width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="close-icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu">
+        <div style="padding:1.5rem 2rem;display:flex;flex-direction:column;gap:1.25rem;">
+            <a href="#work"    class="nav-link" style="font-size:1rem;">Work</a>
+            <a href="#about"   class="nav-link" style="font-size:1rem;">About</a>
+            <a href="#clients" class="nav-link" style="font-size:1rem;">Clients</a>
+            <a href="#contact" class="nav-link" style="font-size:1rem;">Contact</a>
+            <a href="mailto:nandoskum@gmail.com" class="btn-primary" style="margin-top:0.5rem;justify-content:center;">Hire Me</a>
+        </div>
+    </div>
+</header>
+
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-bg">
+        <iframe
+            src="https://www.youtube.com/embed/d_dxiHZdu50?autoplay=1&mute=1&loop=1&playlist=d_dxiHZdu50&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1"
+            allow="autoplay; encrypted-media"
+            allowfullscreen
+            title="Showreel">
+        </iframe>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="hero-eyebrow">Showreel 2025</div>
+        <h1>Stories That<br><em>Move</em> the World</h1>
+        <p class="hero-sub">
+            Filmmaker, audiovisual producer and artist with over two decades of experience crafting visual narratives for film, television, and global organisations.
+        </p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+            <a href="#work"    class="btn-primary">View My Work</a>
+            <a href="#contact" class="btn-ghost">Get In Touch</a>
+        </div>
+    </div>
+
+    <div class="scroll-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Scroll
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     STATS
+════════════════════════════════════════ -->
+<section style="background:var(--dark-2);border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04);">
+    <div style="max-width:1280px;margin:0 auto;padding:3rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2rem;text-align:center;">
+        <div class="fade-up">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="fade-up">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Projects Delivered</div>
+        </div>
+        <div class="fade-up">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">International Clients</div>
+        </div>
+        <div class="fade-up">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Feature Documentaries</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     WORK
+════════════════════════════════════════ -->
+<section id="work" style="padding:6rem 0;background:var(--dark);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;">
+
+        <div class="fade-up">
+            <p class="section-label">Portfolio</p>
+            <h2 class="section-title">Selected Work</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <!-- ── Featured Documentaries ── -->
+        <div style="margin-bottom:5rem;" class="fade-up">
+            <p class="cat-label">Featured Documentaries</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;">
+
+                <div class="video-card featured-card">
+                    <div class="video-ratio">
+                        <iframe src="https://www.youtube.com/embed/fPFLFaL2gws"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen title="The Living Treasure of Memory"></iframe>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">The Living Treasure of Memory</div>
+                        <div class="card-desc">Official trailer for the 2021 documentary.</div>
+                    </div>
+                </div>
+
+                <div class="video-card featured-card">
+                    <div class="video-ratio">
+                        <iframe src="https://www.youtube.com/embed/9M38al2X-ic"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen title="Ceylon Riding Club"></iframe>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">From Dreams to Reality</div>
+                        <div class="card-desc">The Story of The Ceylon Riding Club.</div>
+                    </div>
+                </div>
+
+                <div class="video-card featured-card">
+                    <div class="video-ratio">
+                        <iframe src="https://www.youtube.com/embed/fFjpu5THv8E"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen title="Malwatu Oya"></iframe>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">In Search of the Malwatu Oya</div>
+                        <div class="card-desc">A documentary exploring the historic Malwatu Oya.</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ── EU Delegation ── -->
+        <div style="margin-bottom:5rem;" class="fade-up">
+            <p class="cat-label">EU Delegation in Sri Lanka</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/G7JfwRUNtTo"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/1FABcFhC3Jg"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/5xry-aGla6g"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/420aDm4iBfw"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/ZtYCPySofm8"  allowfullscreen></iframe></div></div>
+
+                <!-- FB 1 -->
+                <div class="video-card">
+                    <div class="video-ratio">
+                        <a href="https://www.facebook.com/share/p/16sFp35183/" target="_blank" class="ext-card fb">
+                            <div class="ext-icon-ring">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="#4267B2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </div>
+                            <span class="ext-platform">Facebook Video</span>
+                            <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                        </a>
+                    </div>
+                </div>
+                <!-- FB 2 -->
+                <div class="video-card">
+                    <div class="video-ratio">
+                        <a href="https://www.facebook.com/share/p/1B3mRMqVjY/" target="_blank" class="ext-card fb">
+                            <div class="ext-icon-ring">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="#4267B2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </div>
+                            <span class="ext-platform">Facebook Video</span>
+                            <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                        </a>
+                    </div>
+                </div>
+                <!-- FB 3 -->
+                <div class="video-card">
+                    <div class="video-ratio">
+                        <a href="https://www.facebook.com/share/p/1CW4nWvErV/" target="_blank" class="ext-card fb">
+                            <div class="ext-icon-ring">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="#4267B2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                            </div>
+                            <span class="ext-platform">Facebook Video</span>
+                            <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Asia Foundation ── -->
+        <div style="margin-bottom:5rem;" class="fade-up">
+            <p class="cat-label">The Asia Foundation</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/oxKUwYNWYm8" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/M3eJ-ebP4Ks" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/lzYbryHg0DM" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/9Zpu1sv2elA" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/rj4mYUFjqLM" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/OjiNExayaw0" allowfullscreen></iframe></div></div>
+            </div>
+        </div>
+
+        <!-- ── SLYCAN Trust ── -->
+        <div style="margin-bottom:5rem;" class="fade-up">
+            <p class="cat-label">SLYCAN Trust</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/FpGx9v6rfJQ"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/WgvXabMHcpE"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/I9EIRjXNb9Q"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/jjttqZQaaO0"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/M2o_hIeKmcU"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/8naCxOoKyYg"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/qwky5hjDpC0"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/GxdO0u6d0UI"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/PIGIufWwKZY"  allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/bnrBUy6hlS8"  allowfullscreen></iframe></div></div>
+
+                <!-- Drive 1 -->
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1kwJBhqcHkhCD0wWruyKGrD-WzEkwOOLx/view?usp=sharing" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring">
+                            <svg width="24" height="21" viewBox="0 0 87.3 78" fill="none">
+                                <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/>
+                                <path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/>
+                                <path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/>
+                                <path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/>
+                                <path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/>
+                                <path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/>
+                            </svg>
+                        </div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+                <!-- Drive 2 -->
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1ZrDiZakRXPZ42G9D3gO1U-AwNl4Jk0DL/view?usp=sharing" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring">
+                            <svg width="24" height="21" viewBox="0 0 87.3 78" fill="none">
+                                <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/>
+                                <path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/>
+                                <path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/>
+                                <path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/>
+                                <path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/>
+                                <path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/>
+                            </svg>
+                        </div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+                <!-- Drive 3 -->
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1ZjmgA6_1e7o_SjekK2OpHDOgSLY4yQID/view?usp=sharing" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring">
+                            <svg width="24" height="21" viewBox="0 0 87.3 78" fill="none">
+                                <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/>
+                                <path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/>
+                                <path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/>
+                                <path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/>
+                                <path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/>
+                                <path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/>
+                            </svg>
+                        </div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+                <!-- Drive 4 -->
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1uyvMkzfqUPp-cQoKgcEWgPAT1DLnvHEO/view?usp=sharing" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring">
+                            <svg width="24" height="21" viewBox="0 0 87.3 78" fill="none">
+                                <path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/>
+                                <path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/>
+                                <path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/>
+                                <path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/>
+                                <path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/>
+                                <path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/>
+                            </svg>
+                        </div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- ── Additional Client Work ── -->
+        <div style="margin-bottom:5rem;" class="fade-up">
+            <p class="cat-label">Additional Client Work</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/KKn7Qh6NGGk" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/zFCFV8E_Pjw" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/5bWZsN9lvtw" allowfullscreen></iframe></div></div>
+
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1iuyMPQUTvBklwFcjG7Autv86LlaJwy3a/view?usp=drive_link" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring"><svg width="24" height="21" viewBox="0 0 87.3 78" fill="none"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/><path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/><path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/><path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/><path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/></svg></div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1SEuSJzqTp17gesXTyiZDNva5-Pxl8p3w/view?usp=drive_link" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring"><svg width="24" height="21" viewBox="0 0 87.3 78" fill="none"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/><path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/><path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/><path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/><path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/></svg></div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://drive.google.com/file/d/1C3aLksqJ4yVvYVr2zoVZtaw36Hf8w0Du/view?usp=drive_link" target="_blank" class="ext-card gd">
+                        <div class="ext-icon-ring"><svg width="24" height="21" viewBox="0 0 87.3 78" fill="none"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 52H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066DA"/><path d="M43.65 25L29.9 1.2C28.55 2 27.4 3.1 26.6 4.5L1.2 47.5C.4 48.9 0 50.45 0 52h27.5z" fill="#00AC47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 56.5c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.2z" fill="#EA4335"/><path d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z" fill="#00832D"/><path d="M59.8 52H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684FC"/><path d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 52h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#FFBA00"/></svg></div>
+                        <span class="ext-platform">Google Drive</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+            </div>
+        </div>
+
+        <!-- ── Animation ── -->
+        <div class="fade-up">
+            <p class="cat-label">Animation Work</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;">
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/t9FV-pvo2ms" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/zXDL4LTXv0g" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/Hoh-5qPiHSI" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/lHJ4X2KPkb0" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/gIo4zcs00a8" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/sSF1k_D_rAk" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/aC2RPyP7eCY" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio"><iframe src="https://www.youtube.com/embed/fXqs9SryH8U" allowfullscreen></iframe></div></div>
+                <div class="video-card"><div class="video-ratio">
+                    <a href="https://www.facebook.com/share/v/1CXu56XAj4/" target="_blank" class="ext-card fb">
+                        <div class="ext-icon-ring">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="#4267B2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </div>
+                        <span class="ext-platform">Facebook Video</span>
+                        <span class="ext-cta">Watch now <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+                    </a>
+                </div></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════ -->
+<section id="about" style="padding:6rem 0;background:var(--dark-2);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;" class="about-grid">
+
+        <div class="fade-up">
+            <p class="section-label">About</p>
+            <h2 class="section-title">Two Decades of<br>Visual Storytelling</h2>
+            <div class="section-divider"></div>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.25rem;">
+                For more than 20 years, I have dedicated my career to the art of visual storytelling. As a filmmaker and audiovisual producer, I thrive on transforming ideas into compelling content that resonates with audiences.
+            </p>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:2rem;">
+                My journey has spanned television, advertising, and documentary film — allowing me to hone my craft in production, direction, animation, and editing. I've partnered with prominent international NGOs like The European Union, Transparency International, and The Asia Foundation.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <span class="skill-tag">Direction</span>
+                <span class="skill-tag">Production</span>
+                <span class="skill-tag">Documentary</span>
+                <span class="skill-tag">Animation</span>
+                <span class="skill-tag">Editing</span>
+                <span class="skill-tag">Television</span>
+                <span class="skill-tag">Advertising</span>
+                <span class="skill-tag">Audiovisual</span>
+            </div>
+        </div>
+
+        <div class="fade-up" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:2rem;text-align:center;">
+                <div class="stat-num">20+</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Years in Film</div>
+            </div>
+            <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:2rem;text-align:center;">
+                <div class="stat-num">50+</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Productions</div>
+            </div>
+            <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:2rem;text-align:center;">
+                <div class="stat-num">10+</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Global Clients</div>
+            </div>
+            <div style="background:var(--dark-3);border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:2rem;text-align:center;background:linear-gradient(135deg,var(--dark-3),rgba(201,168,76,0.06));">
+                <div class="stat-num">3</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Documentaries</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     CLIENTS
+════════════════════════════════════════ -->
+<section id="clients" style="padding:5rem 0;background:var(--dark);border-top:1px solid rgba(255,255,255,0.04);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;text-align:center;" class="fade-up">
+        <p class="section-label" style="margin-bottom:0.5rem;">Trusted By</p>
+        <h2 class="section-title" style="margin-bottom:3rem;">Organisations I've Worked With</h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;">
+            <span class="client-pill">🇪🇺 European Union Delegation</span>
+            <span class="client-pill">🌏 The Asia Foundation</span>
+            <span class="client-pill">🌿 SLYCAN Trust</span>
+            <span class="client-pill">🔍 Transparency International</span>
+            <span class="client-pill">🐴 The Ceylon Riding Club</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     CONTACT
+════════════════════════════════════════ -->
+<section id="contact" style="padding:6rem 0;background:var(--dark-2);">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;" class="contact-grid">
+
+        <div class="fade-up">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">Let's Create<br>Something Together</h2>
+            <div class="section-divider"></div>
+            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:2.5rem;">
+                Available for freelance projects, collaborations, and commissions. If you have a story to tell or a project in mind, I'd love to hear from you.
+            </p>
+
+            <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:2rem;">
+                <a href="mailto:nandoskum@gmail.com" class="contact-link">
+                    <span class="contact-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </span>
+                    nandoskum@gmail.com
+                </a>
+                <a href="tel:+94772885279" class="contact-link">
+                    <span class="contact-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.09 1.17 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                    </span>
+                    +94 77 288 5279
+                </a>
+                <a href="https://maps.app.goo.gl/czPzY4P2BhdwJJUbA" target="_blank" class="contact-link">
+                    <span class="contact-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </span>
+                    48/25 A, Samagi Mawatha, Mirihana, Nugegoda, Sri Lanka
+                </a>
+            </div>
+
+            <div style="display:flex;gap:0.75rem;">
+                <a href="https://www.linkedin.com/in/nandanasitinamaluwe" target="_blank" class="social-btn" title="LinkedIn">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@NandanaSitinamaluwe/featured" target="_blank" class="social-btn" title="YouTube">
+                    <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="fade-up">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.3369195766277!2d79.89760937586351!3d6.868094219061188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae25b2b10044c69%3A0xcd996d8fb6d72a23!2sCloud%20Walk!5e0!3m2!1sen!2slk!4v1755464027084!5m2!1sen!2slk"
+                width="100%" height="400"
+                style="border:0;border-radius:4px;filter:grayscale(0.3) contrast(1.1);"
+                allowfullscreen loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer style="background:var(--dark);border-top:1px solid rgba(255,255,255,0.05);padding:2rem;">
+    <div style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <span style="font-size:0.8rem;color:var(--text-muted);">&copy; 2025 Nandana Sitinamaluwe. All Rights Reserved.</span>
+        <span style="font-size:0.75rem;color:var(--text-muted);letter-spacing:0.08em;">Filmmaker · Producer · Artist</span>
+    </div>
+</footer>
+
+
+<script>
+/* ── Header scroll effect ── */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+        header.style.background = 'rgba(10,10,15,0.97)';
+        header.style.boxShadow  = '0 1px 0 rgba(255,255,255,0.05)';
+        header.style.backdropFilter = 'blur(20px)';
+    } else {
+        header.style.background = 'transparent';
+        header.style.boxShadow  = 'none';
+        header.style.backdropFilter = 'none';
+    }
+});
+
+/* ── Mobile menu ── */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const hamIcon    = document.getElementById('ham-icon');
+const closeIcon  = document.getElementById('close-icon');
+
+hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamIcon.style.display   = open ? 'none'  : 'block';
+    closeIcon.style.display = open ? 'block' : 'none';
+});
+
+/* ── Smooth scroll + close mobile menu ── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        mobileMenu.classList.remove('open');
+        hamIcon.style.display   = 'block';
+        closeIcon.style.display = 'none';
+    });
+});
+
+/* ── Responsive: show/hide hamburger ── */
+function checkNav() {
+    const isMobile = window.innerWidth < 768;
+    document.querySelector('.desktop-nav').style.display = isMobile ? 'none' : 'flex';
+    hamburger.style.display = isMobile ? 'block' : 'none';
+}
+checkNav();
+window.addEventListener('resize', checkNav);
+
+/* ── Scroll-triggered fade-up animations ── */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+/* ── About & Contact grid: stack on mobile ── */
+function checkGrids() {
+    const isMobile = window.innerWidth < 768;
+    document.querySelectorAll('.about-grid, .contact-grid').forEach(g => {
+        g.style.gridTemplateColumns = isMobile ? '1fr' : '1fr 1fr';
+        g.style.gap = isMobile ? '2.5rem' : '5rem';
+    });
+}
+checkGrids();
+window.addEventListener('resize', checkGrids);
+</script>
+
+</body>
+</html>
