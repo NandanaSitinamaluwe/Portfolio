@@ -476,8 +476,8 @@
 
         <!-- Logo / Brand -->
         <a href="#" style="text-decoration:none;display:flex;flex-direction:column;line-height:1;">
-            <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.03em;">CloudWalk Films</span>
-            <span style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:3px;">Nandana Sitinamaluwe</span>
+    <span style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.03em;">Nandana Sitinamaluwe</span>
+    <span style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-top:3px;">Filmmaker & Producer</span>
         </a>
 
         <!-- Desktop nav -->
@@ -762,63 +762,115 @@
      ABOUT
 ══════════════════════════════════════ -->
 <section id="about" style="padding:6rem 0;background:var(--dark);">
-    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;" class="about-grid">
+    <div style="max-width:1280px;margin:0 auto;padding:0 2rem;">
 
-        <div class="fade-up">
+        <div class="fade-up" style="margin-bottom:4rem;">
             <p class="section-label">About</p>
-            <h2 class="section-title">Two Decades of<br>Visual Storytelling</h2>
+            <h2 class="section-title">Two Decades of Visual Storytelling</h2>
             <div class="section-divider"></div>
-            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.25rem;font-size:0.95rem;">
-                For more than 20 years, I have dedicated my career to the art of visual storytelling. As a filmmaker and audiovisual producer, I thrive on transforming ideas into compelling content that resonates with audiences.
-            </p>
-            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.25rem;font-size:0.95rem;">
-                My journey has spanned television, advertising, and documentary film — allowing me to hone my craft in production, direction, animation, and editing. I've partnered with prominent international NGOs like The European Union, Transparency International, and The Asia Foundation.
-            </p>
-            <p style="color:var(--text-muted);line-height:1.8;margin-bottom:2rem;font-size:0.95rem;">
-                I am the founder of <strong style="color:var(--gold);">CloudWalk Films</strong> — a brand built on the belief that every story deserves to be told beautifully.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;">
-                <span class="skill-tag">Direction</span>
-                <span class="skill-tag">Production</span>
-                <span class="skill-tag">Documentary</span>
-                <span class="skill-tag">Animation</span>
-                <span class="skill-tag">Editing</span>
-                <span class="skill-tag">Television</span>
-                <span class="skill-tag">Advertising</span>
-                <span class="skill-tag">Short Form</span>
-                <span class="skill-tag">Gastronomy</span>
-            </div>
-            <!-- Facebook page link -->
-            <a href="https://www.facebook.com/cloudwalkfilms" target="_blank"
-               style="display:inline-flex;align-items:center;gap:0.6rem;color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:600;border:1px solid rgba(66,103,178,0.3);padding:0.55rem 1.1rem;border-radius:4px;background:rgba(66,103,178,0.06);transition:border-color 0.3s,color 0.3s;"
-               onmouseover="this.style.borderColor='#4267B2';this.style.color='#6b8fd4';"
-               onmouseout="this.style.borderColor='rgba(66,103,178,0.3)';this.style.color='var(--text-muted)';">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="#4267B2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                CloudWalk Films on Facebook
-            </a>
         </div>
 
-        <div class="fade-up" style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
-            <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:2rem;text-align:center;">
-                <div class="stat-num">20+</div>
-                <div class="stat-label" style="margin-top:0.5rem;">Years in Film</div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;" class="about-grid fade-up">
+
+            <!-- Profile Photo Column -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
+
+                <!-- Photo frame -->
+                <div style="
+                    width:100%;
+                    max-width:280px;
+                    aspect-ratio:3/4;
+                    border-radius:4px;
+                    overflow:hidden;
+                    border:1px solid rgba(201,168,76,0.2);
+                    box-shadow:0 24px 64px rgba(0,0,0,0.5);
+                    position:relative;
+                ">
+                    <img
+                        src="profile.jpg"
+                        alt="Nandana Sitinamaluwe — Filmmaker & Producer"
+                        style="width:100%;height:100%;object-fit:cover;display:block;"
+                        onerror="this.parentElement.style.background='var(--dark-3)';this.style.display='none';"
+                    />
+                    <!-- Subtle gold corner accent -->
+                    <div style="
+                        position:absolute;
+                        bottom:0;left:0;right:0;
+                        height:80px;
+                        background:linear-gradient(to top,rgba(10,10,15,0.7),transparent);
+                    "></div>
+                </div>
+
+                <!-- Name card under photo -->
+                <div style="text-align:center;">
+                    <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#fff;">Nandana Sitinamaluwe</div>
+                    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-top:0.3rem;">Filmmaker & Producer</div>
+                </div>
+
+                <!-- Stats mini grid under photo -->
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;width:100%;max-width:280px;">
+                    <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:1rem;text-align:center;">
+                        <div class="stat-num" style="font-size:1.8rem;">20+</div>
+                        <div class="stat-label">Years</div>
+                    </div>
+                    <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:1rem;text-align:center;">
+                        <div class="stat-num" style="font-size:1.8rem;">50+</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:1rem;text-align:center;">
+                        <div class="stat-num" style="font-size:1.8rem;">10+</div>
+                        <div class="stat-label">Clients</div>
+                    </div>
+                    <div style="background:linear-gradient(135deg,var(--dark-3),rgba(201,168,76,0.06));border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:1rem;text-align:center;">
+                        <div class="stat-num" style="font-size:1.8rem;">3</div>
+                        <div class="stat-label">Docs</div>
+                    </div>
+                </div>
+
             </div>
-            <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:2rem;text-align:center;">
-                <div class="stat-num">50+</div>
-                <div class="stat-label" style="margin-top:0.5rem;">Productions</div>
+
+            <!-- Text Column -->
+            <div>
+                <p style="color:var(--text-muted);line-height:1.85;margin-bottom:1.25rem;font-size:0.95rem;">
+                    For more than 20 years, I have dedicated my career to the art of visual storytelling. As a filmmaker and audiovisual producer, I thrive on transforming ideas into compelling content that resonates with audiences.
+                </p>
+                <p style="color:var(--text-muted);line-height:1.85;margin-bottom:1.25rem;font-size:0.95rem;">
+                    My journey has spanned television, advertising, and documentary film — allowing me to hone my craft in production, direction, animation, and editing. I've partnered with prominent international NGOs like The European Union, Transparency International, and The Asia Foundation.
+                </p>
+                <p style="color:var(--text-muted);line-height:1.85;margin-bottom:2rem;font-size:0.95rem;">
+                    I am the founder of <strong style="color:var(--gold);">CloudWalk Films</strong> — a brand built on the belief that every story deserves to be told beautifully.
+                </p>
+
+                <!-- Skills -->
+                <div style="margin-bottom:2rem;">
+                    <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.85rem;">Specialisations</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                        <span class="skill-tag">Direction</span>
+                        <span class="skill-tag">Production</span>
+                        <span class="skill-tag">Documentary</span>
+                        <span class="skill-tag">Animation</span>
+                        <span class="skill-tag">Editing</span>
+                        <span class="skill-tag">Television</span>
+                        <span class="skill-tag">Advertising</span>
+                        <span class="skill-tag">Short Form</span>
+                        <span class="skill-tag">Gastronomy</span>
+                    </div>
+                </div>
+
+                <!-- Facebook page link -->
+                <a href="https://www.facebook.com/cloudwalkfilms"
+                   target="_blank"
+                   style="display:inline-flex;align-items:center;gap:0.6rem;color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:600;border:1px solid rgba(66,103,178,0.3);padding:0.6rem 1.2rem;border-radius:4px;background:rgba(66,103,178,0.06);transition:border-color 0.3s,color 0.3s;"
+                   onmouseover="this.style.borderColor='#4267B2';this.style.color='#6b8fd4';"
+                   onmouseout="this.style.borderColor='rgba(66,103,178,0.3)';this.style.color='var(--text-muted)';">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#4267B2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    CloudWalk Films on Facebook
+                </a>
             </div>
-            <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.05);border-radius:4px;padding:2rem;text-align:center;">
-                <div class="stat-num">10+</div>
-                <div class="stat-label" style="margin-top:0.5rem;">Global Clients</div>
-            </div>
-            <div style="background:linear-gradient(135deg,var(--dark-3),rgba(201,168,76,0.06));border:1px solid rgba(201,168,76,0.15);border-radius:4px;padding:2rem;text-align:center;">
-                <div class="stat-num">3</div>
-                <div class="stat-label" style="margin-top:0.5rem;">Documentaries</div>
-            </div>
+
         </div>
     </div>
 </section>
-
 
 <!-- ══════════════════════════════════════
      CLIENTS
